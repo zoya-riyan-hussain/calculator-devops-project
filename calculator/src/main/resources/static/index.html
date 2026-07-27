@@ -1,111 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator App</title>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
         }
 
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 350px;
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            background:linear-gradient(135deg,#4f46e5,#7c3aed,#2563eb);
         }
 
-        h2 {
-            margin-bottom: 20px;
-            color: #333;
+        .container{
+            width:420px;
+            background:#ffffff;
+            border-radius:20px;
+            padding:35px;
+            box-shadow:0 20px 45px rgba(0,0,0,0.25);
+            text-align:center;
         }
 
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+        h2{
+            color:#1e293b;
+            font-size:34px;
+            margin-bottom:25px;
+            font-weight:700;
         }
 
-        .buttons {
-            margin-top: 15px;
+        input{
+            width:100%;
+            padding:14px;
+            margin:10px 0;
+            border:2px solid #d1d5db;
+            border-radius:10px;
+            font-size:16px;
+            transition:.3s;
+            outline:none;
         }
 
-        button {
-            padding: 10px 12px;
-            margin: 5px;
-            border: none;
-            border-radius: 5px;
-            background-color: #007bff;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
+        input:focus{
+            border-color:#4f46e5;
+            box-shadow:0 0 10px rgba(79,70,229,.3);
         }
 
-        button:hover {
-            background-color: #0056b3;
+        .buttons{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:12px;
+            margin-top:20px;
         }
 
-        #result {
-            margin-top: 20px;
-            font-size: 18px;
-            color: green;
+        button{
+            border:none;
+            padding:14px;
+            border-radius:10px;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
         }
 
-        .error {
-            color: red;
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 8px 15px rgba(0,0,0,.25);
+        }
+
+        button:nth-child(1){
+            background:#22c55e;
+        }
+
+        button:nth-child(2){
+            background:#ef4444;
+        }
+
+        button:nth-child(3){
+            background:#3b82f6;
+        }
+
+        button:nth-child(4){
+            background:#f59e0b;
+        }
+
+        #result{
+            margin-top:25px;
+            background:#f8fafc;
+            border-radius:10px;
+            padding:15px;
+            font-size:22px;
+            font-weight:bold;
+            color:#2563eb;
+            min-height:55px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .error{
+            color:red;
+        }
+
+        footer{
+            margin-top:20px;
+            color:#64748b;
+            font-size:13px;
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Calculator</h2>
+
+    <h2>🧮 Calculator</h2>
 
     <input type="number" id="a" placeholder="Enter first number">
+
     <input type="number" id="b" placeholder="Enter second number">
 
     <div class="buttons">
-        <button onclick="calculate('add')">Add</button>
-        <button onclick="calculate('sub')">Subtract</button>
-        <button onclick="calculate('mul')">Multiply</button>
-        <button onclick="calculate('div')">Divide</button>
+        <button onclick="calculate('add')">➕ Add</button>
+        <button onclick="calculate('sub')">➖ Subtract</button>
+        <button onclick="calculate('mul')">✖ Multiply</button>
+        <button onclick="calculate('div')">➗ Divide</button>
     </div>
 
-    <div id="result"></div>
+    <div id="result">
+        Result will appear here
+    </div>
+
+    <footer>
+        Spring Boot • Docker • Kubernetes • Jenkins • SonarQube
+    </footer>
+
 </div>
 
 <script>
-    function calculate(operation) {
-        let a = document.getElementById("a").value;
-        let b = document.getElementById("b").value;
 
-        if (a === "" || b === "") {
-            document.getElementById("result").innerHTML =
-                "<span class='error'>Please enter both numbers</span>";
+    function calculate(operation){
+
+        let a=document.getElementById("a").value;
+        let b=document.getElementById("b").value;
+
+        if(a==="" || b===""){
+            document.getElementById("result").innerHTML="<span class='error'>Please enter both numbers.</span>";
             return;
         }
 
         fetch(`/api/${operation}?a=${a}&b=${b}`)
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("result").innerText = "Result: " + data;
+            .then(response=>response.text())
+            .then(data=>{
+                document.getElementById("result").innerHTML="Result : <strong>"+data+"</strong>";
             })
-            .catch(() => {
-                document.getElementById("result").innerHTML =
-                    "<span class='error'>Error occurred</span>";
+            .catch(()=>{
+                document.getElementById("result").innerHTML="<span class='error'>Server Error</span>";
             });
+
     }
+
 </script>
 
 </body>
 </html>
-
-<!-- test webhook -->
